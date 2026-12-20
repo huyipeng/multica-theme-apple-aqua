@@ -1,0 +1,1785 @@
+/*
+  iApple-Aqua by keepalog — a retro desktop theme for Multica.
+
+  Light uses soft chrome and dark uses graphite. Every gel shade is
+  mixed from one gel colour, so the theme's option recolours the buttons,
+  selections and active spaces together.
+*/
+
+/* ═══════════════════════════════════════════════════════════════════════
+   Light — Aqua
+   ═══════════════════════════════════════════════════════════════════════ */
+
+.theme-light {
+  /* Frame, page and panes */
+  --app-shell: #d8dde4;
+  --page-canvas: #fbfcfd;
+  --surface: #ffffff;
+  --surface-foreground: #24282d;
+  --surface-raised: #fdfefe;
+  --surface-hover: #edf3fa;
+  --surface-selected: #d8e8fb;
+  --surface-selected-foreground: #10365f;
+  --surface-border: #b8c1cb;
+  --foreground: #24282d;
+  --card: #ffffff;
+  --card-foreground: #24282d;
+  --popover: #fdfefe;
+  --popover-foreground: #24282d;
+
+  /* Accents */
+  --primary: var(--gel);
+  --primary-foreground: #ffffff;
+  --secondary: #e7eaef;
+  --secondary-foreground: #2b3036;
+  --muted: #edf0f4;
+  --muted-foreground: #57606a;
+  --faint-foreground: #6d7680;
+  --accent: #dbe9fb;
+  --accent-foreground: #10406f;
+  --border: #c9d0d8;
+  --input: #99a3ad;
+  --brand: #1a6fd0;
+  --brand-foreground: #ffffff;
+  --button-primary-border: color-mix(in oklab, var(--gel) 70%, black);
+
+  /* Sidebar and rail */
+  --sidebar: #e5eaf1;
+  --sidebar-foreground: #24282d;
+  --sidebar-primary: var(--gel);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #d8e8fb;
+  --sidebar-accent-foreground: #10365f;
+  --sidebar-border: #b9c2cc;
+  --rail-item-color: #4b5967;
+  --rail-item-hover-background: var(--aqua-rail-hover-light);
+  --nav-item-color: #4c5661;
+  --nav-item-hover-background: #d4e0ef;
+  --nav-item-hover-color: #1b2530;
+
+  /* Intent */
+  --destructive: #bf3a2f;
+  --success: #2a7d48;
+  --warning: #98620f;
+  --info: #1f6fce;
+  --chart-1: #1f6fce;
+  --chart-2: #1c8a7a;
+  --chart-3: #5d8a3c;
+  --chart-4: #c07a24;
+  --chart-5: #7b56b3;
+  --find-match: #ffe680;
+  --find-match-active: #ffc76b;
+  --find-match-foreground: #2a2410;
+  --scrollbar-thumb: rgb(58 84 112 / 0.26);
+  --scrollbar-thumb-hover: rgb(58 84 112 / 0.44);
+
+  /* Priority & pull requests (mode-specific) */
+  --priority-high: #b25a1c;
+  --pr-open: #2a8a60;
+  --pr-merged: #7b56b3;
+  --pr-closed: #b33a3a;
+
+  /* Depth */
+  --surface-shadow: 0 1px 2px rgb(30 50 80 / 0.08), 0 1px 1px rgb(30 50 80 / 0.04);
+  --floating-shadow: 0 20px 46px rgb(25 45 75 / 0.22), 0 4px 12px rgb(25 45 75 / 0.1);
+  --menu-shadow: 0 10px 26px rgb(25 45 75 / 0.16), 0 2px 6px rgb(25 45 75 / 0.08);
+  --page-shadow: 0 12px 30px rgb(25 45 75 / 0.14), 0 1px 3px rgb(25 45 75 / 0.08);
+  --page-border-color: #a9b3bf;
+  --tooltip-shadow: 0 2px 6px rgb(20 30 50 / 0.3);
+
+  /* Component fills */
+  --switch-unchecked-background: #d3d8df;
+  --switch-unchecked-thumb: #fbfcfd;
+  --switch-border-color: #8b929c;
+  --issue-row-hover-background: #eef4fb;
+  --issue-row-selected-background: #d8e8fb;
+  --issue-row-identifier-color: #5c6672;
+  --issue-group-header-background: #e6ebf1;
+  --issue-group-header-hover-background: #dde5ef;
+  --board-column-background: color-mix(in oklab, #e3e9f0 50%, transparent);
+  --board-card-background: #ffffff;
+  --board-card-hover-background: #f4f8fd;
+  --board-card-border-color: #b8c1cb;
+
+  /* Content */
+  --link-decoration-color: rgb(26 111 208 / 0.4);
+  --blockquote-border-color: #9db9da;
+  --blockquote-background: rgb(47 125 224 / 0.05);
+  --code-block-background: #eef2f7;
+  --code-block-border: 1px solid #cfd6df;
+  --table-header-background: #e9eef4;
+  --table-border-color: #cfd6df;
+  --highlight-background: rgb(255 214 92 / 0.55);
+  --code-keyword: #1a5fb4;
+  --code-string: #256b3f;
+  --code-number: #9a4a16;
+  --code-function: #5b3a94;
+  --code-type: #0f6f7a;
+  --code-tag: #1a5fb4;
+  --code-property: #7a4a12;
+  --code-variable: #a02f26;
+  --code-deletion: #a02f26;
+  --code-comment: #5b6470;
+  --code-punctuation: #5b6470;
+
+  /* Chat */
+  --aqua-chat-pane: #eef2f7;
+  --aqua-window-edge: rgb(40 52 68 / 0.36);
+  --aqua-me: linear-gradient(180deg, #eef7ff 0%, #c9e2fb 52%, #9cc6f2 100%);
+  --aqua-me-base: #a4cbf3;
+  --aqua-me-text: #13233b;
+  --aqua-them: linear-gradient(180deg, #fff6ea 0%, #fde2c4 52%, #f6c795 100%);
+  --aqua-them-base: #f8cd9e;
+  --aqua-them-text: #3d2410;
+
+  /* Aqua desktop behind the window */
+  --backdrop-color: #c8dcf0;
+  --backdrop:
+    radial-gradient(120% 80% at 50% -10%, rgb(255 255 255 / 0.6), rgb(255 255 255 / 0) 62%),
+    repeating-linear-gradient(180deg, rgb(255 255 255 / 0.06) 0 2px, rgb(255 255 255 / 0) 2px 4px),
+    linear-gradient(180deg, #b6d5f2 0%, #d9ebfa 48%, #a9c9e9 100%);
+  --glass-opacity: 97%;
+  --frame-glass-opacity: 92%;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   Dark — Aqua Graphite
+   ═══════════════════════════════════════════════════════════════════════ */
+
+.theme-dark {
+  --app-shell: #121417;
+  --page-canvas: #202329;
+  --surface: #282c33;
+  --surface-foreground: #e8ecf1;
+  --surface-raised: #2f343c;
+  --surface-hover: #343a43;
+  --surface-selected: #2c4460;
+  --surface-selected-foreground: #eaf3ff;
+  --surface-border: #414852;
+  --foreground: #e8ecf1;
+  --card: #282c33;
+  --card-foreground: #e8ecf1;
+  --popover: #2f343c;
+  --popover-foreground: #e8ecf1;
+
+  --primary: color-mix(in oklab, var(--gel) 42%, white);
+  --primary-foreground: #0b2a4a;
+  --secondary: #333a43;
+  --secondary-foreground: #eef2f7;
+  --muted: #30363e;
+  --muted-foreground: #adb6c1;
+  --faint-foreground: #8b95a1;
+  --accent: #38404a;
+  --accent-foreground: #eaf3ff;
+  --border: #3c434d;
+  --input: #565f6b;
+  --brand: #7db9f6;
+  --brand-foreground: #08192b;
+  --button-primary-border: color-mix(in oklab, var(--gel) 62%, black);
+
+  --sidebar: #1a1d22;
+  --sidebar-foreground: #e8ecf1;
+  --sidebar-primary: #7ab7f2;
+  --sidebar-primary-foreground: #0b2a4a;
+  --sidebar-accent: #2c4460;
+  --sidebar-accent-foreground: #eaf3ff;
+  --sidebar-border: #353c45;
+  --rail-item-color: #a9b3bf;
+  --rail-item-hover-background: var(--aqua-rail-hover-dark);
+  --nav-item-color: #b7c0cb;
+  --nav-item-hover-background: #343b44;
+  --nav-item-hover-color: #eef2f7;
+
+  --destructive: #f0998e;
+  --success: #7fd39a;
+  --warning: #e8bd7a;
+  --info: #86bdf6;
+  --chart-1: #7db9f6;
+  --chart-2: #64c9b4;
+  --chart-3: #a3cd7c;
+  --chart-4: #e6b073;
+  --chart-5: #bda2ea;
+  --find-match: #6b5a1c;
+  --find-match-active: #8a6f1f;
+  --find-match-foreground: #fff6d6;
+  --scrollbar-thumb: rgb(220 232 245 / 0.16);
+  --scrollbar-thumb-hover: rgb(220 232 245 / 0.3);
+
+  --priority-high: #e0996a;
+  --pr-open: #62c79c;
+  --pr-merged: #bda2ea;
+  --pr-closed: #e58f8f;
+
+  --surface-shadow: 0 1px 2px rgb(0 0 0 / 0.34), 0 1px 1px rgb(0 0 0 / 0.22);
+  --floating-shadow: 0 24px 54px rgb(0 0 0 / 0.6), 0 4px 14px rgb(0 0 0 / 0.4);
+  --menu-shadow: 0 14px 34px rgb(0 0 0 / 0.5), 0 2px 8px rgb(0 0 0 / 0.34);
+  --page-shadow: 0 16px 40px rgb(0 0 0 / 0.5), 0 2px 8px rgb(0 0 0 / 0.34);
+  --page-border-color: #353c45;
+  --tooltip-shadow: 0 2px 8px rgb(0 0 0 / 0.55);
+
+  --switch-unchecked-background: #3a414b;
+  --switch-unchecked-thumb: #cfd5dd;
+  --switch-border-color: #59616d;
+  --issue-row-hover-background: #2f3640;
+  --issue-row-selected-background: #2c4460;
+  --issue-row-identifier-color: #9aa5b1;
+  --issue-group-header-background: #262b32;
+  --issue-group-header-hover-background: #2e343c;
+  --board-column-background: color-mix(in oklab, #2a2f37 55%, transparent);
+  --board-card-background: #282c33;
+  --board-card-hover-background: #30353d;
+  --board-card-border-color: #414852;
+
+  --link-decoration-color: rgb(125 185 246 / 0.42);
+  --blockquote-border-color: #4d6f96;
+  --blockquote-background: rgb(108 176 247 / 0.07);
+  --code-block-background: #1d2127;
+  --code-block-border: 1px solid #3d444e;
+  --table-header-background: #30363e;
+  --table-border-color: #3d444e;
+  --highlight-background: rgb(255 214 92 / 0.26);
+  --code-keyword: #8ab8f0;
+  --code-string: #87cfa2;
+  --code-number: #e0a071;
+  --code-function: #c0a6ee;
+  --code-type: #7fd0d8;
+  --code-tag: #8ab8f0;
+  --code-property: #e0b98a;
+  --code-variable: #f0a49b;
+  --code-deletion: #f0a49b;
+  --code-comment: #9aa5b1;
+  --code-punctuation: #9aa5b1;
+
+  --aqua-chat-pane: #23262c;
+  --aqua-window-edge: rgb(255 255 255 / 0.1);
+  --aqua-me: linear-gradient(180deg, #22496e 0%, #2a5c88 52%, #2f6a9c 100%);
+  --aqua-me-base: #2c6293;
+  --aqua-me-text: #e9f3ff;
+  --aqua-them: linear-gradient(180deg, #3b3025 0%, #4a3b2c 52%, #55432f 100%);
+  --aqua-them-base: #4d3d2d;
+  --aqua-them-text: #f8e9d9;
+
+  --backdrop-color: #101a27;
+  --backdrop:
+    radial-gradient(120% 80% at 50% -10%, rgb(90 150 220 / 0.32), rgb(90 150 220 / 0) 62%),
+    repeating-linear-gradient(180deg, rgb(255 255 255 / 0.02) 0 2px, rgb(255 255 255 / 0) 2px 4px),
+    linear-gradient(180deg, #0c1520 0%, #131d2b 52%, #0a111a 100%);
+  --glass-opacity: 96%;
+  --frame-glass-opacity: 90%;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   Shared tokens, shape, type and the gel used everywhere
+   ═══════════════════════════════════════════════════════════════════════ */
+
+.theme-light,
+.theme-dark {
+  /* Mode-invariant tokens */
+  --background: var(--page-canvas);
+  --ring: #6cb0f7;
+  --sidebar-ring: #6cb0f7;
+  --button-primary: var(--gel);
+  --button-primary-foreground: #ffffff;
+  --rail-item-active-background: var(--gel);
+  --rail-item-active-color: #ffffff;
+  --nav-item-active-background: var(--gel);
+  --nav-item-active-color: #ffffff;
+  --scrollbar-track: transparent;
+  --status-backlog: var(--muted-foreground);
+  --status-todo: var(--muted-foreground);
+  --status-in-progress: var(--warning);
+  --status-in-review: var(--success);
+  --status-done: var(--info);
+  --status-blocked: var(--destructive);
+  --status-cancelled: var(--muted-foreground);
+  --priority-urgent: var(--destructive);
+  --priority-medium: var(--warning);
+  --priority-low: var(--info);
+  --priority-none: var(--muted-foreground);
+  --tooltip: #ffffc7;
+  --tooltip-foreground: #2b2a12;
+  --menu-item-hover-background: var(--gel);
+  --menu-item-hover-color: #ffffff;
+  --display-chip-pressed-background: var(--gel);
+  --display-chip-pressed-color: #ffffff;
+  --switch-checked-background: var(--gel);
+  --switch-checked-thumb: #ffffff;
+  --glass-blur: 18px;
+  --frame-glass-blur: 14px;
+
+  /* Radii */
+  --radius: 0.5rem;
+  --button-radius: 999px;
+  --button-radius-sm: 999px;
+  --input-radius: 0.5rem;
+  --card-radius: 0.625rem;
+  --menu-radius: 0.5rem;
+  --menu-item-radius: 0.3rem;
+  --popover-radius: 0.5rem;
+  --dialog-radius: 0.75rem;
+  --tooltip-radius: 0.2rem;
+  --page-radius: 0.5rem;
+  --rail-item-radius: 0.55rem;
+  --nav-item-radius: 0.35rem;
+  --issue-group-header-radius: 0.4rem;
+  --board-column-radius: 0.6rem;
+  --board-card-radius: 0.45rem;
+  --label-radius: 999px;
+
+  /* Typography */
+  --font-ui: "Lucida Grande", "Lucida Sans Unicode", "Helvetica Neue", Verdana;
+  --font-content-latin: "Lucida Grande", "Lucida Sans Unicode", "Helvetica Neue", Verdana;
+  --font-mono: "Monaco", "Menlo", "Andale Mono", "Consolas";
+  --content-leading: 1.6;
+  --content-leading-cjk: 1.75;
+  --icon-stroke-width: 1.9;
+  --h1-weight: 700;
+  --h2-weight: 700;
+  --h3-weight: 600;
+  --h1-letter-spacing: -0.015em;
+  --h2-letter-spacing: -0.01em;
+  --link-underline-offset: 2px;
+  --blockquote-style: normal;
+  --code-block-radius: 0.4rem;
+
+  /* The one gel colour. The option writes --gel; these derive from it. */
+  --gel: #1f6fce;
+  --aqua-rail-hover-light: #2f6cbf;
+  --aqua-rail-hover-dark: #2c64ad;
+  --aqua-gel-hi: color-mix(in oklab, var(--gel) 36%, white);
+  --aqua-gel-light: color-mix(in oklab, var(--gel) 68%, white);
+  --aqua-edge: color-mix(in oklab, var(--gel) 72%, black);
+  --aqua-gel-fill: linear-gradient(
+    180deg,
+    var(--aqua-gel-hi) 0%,
+    var(--aqua-gel-light) 12%,
+    var(--gel) 20%,
+    var(--gel) 78%,
+    var(--aqua-gel-light) 86%,
+    var(--aqua-gel-hi) 100%
+  );
+  /* Row highlight band (command palette, sidebar active row, menu highlight):
+     px-anchored top/bottom specular edges with a crisp Aqua mid-fold so tall
+     or two-line rows keep the same highlight instead of stretching it. */
+  --aqua-row-hi: color-mix(in oklab, var(--gel) 38%, white);
+  --aqua-row-upper: color-mix(in oklab, var(--gel) 72%, white);
+  --aqua-row-mid: color-mix(in oklab, var(--gel) 86%, white);
+  --aqua-row-deep: color-mix(in oklab, var(--gel) 96%, black);
+  --aqua-row-lower: color-mix(in oklab, var(--gel) 88%, white);
+  --aqua-row-glow: color-mix(in oklab, var(--gel) 50%, white);
+  --aqua-row-gel: linear-gradient(
+    180deg,
+    var(--aqua-row-hi) 0,
+    var(--aqua-row-upper) 5px,
+    var(--aqua-row-mid) 47%,
+    var(--aqua-row-deep) calc(47% + 1px),
+    var(--aqua-row-lower) calc(100% - 6px),
+    var(--aqua-row-glow) 100%
+  );
+  /* The shine stays in the top third, above the label: white text keeps AA
+     on the solid gel behind it. */
+  --aqua-sheen: linear-gradient(
+    180deg,
+    rgb(255 255 255 / 0.62) 0%,
+    rgb(255 255 255 / 0.18) 24%,
+    rgb(255 255 255 / 0) 30%
+  );
+  --aqua-metal: linear-gradient(180deg, #fdfdfe 0%, #eceef2 46%, #dcdfe4 52%, #eef0f4 100%);
+  --aqua-metal-dark: linear-gradient(180deg, #4a5260 0%, #3a424d 46%, #2f353e 52%, #3d444f 100%);
+  --aqua-metal-edge: #9aa2ac;
+  --aqua-knob: radial-gradient(circle at 50% 30%, #ffffff, #d5d9df 70%, #c3c8cf 100%);
+  --aqua-knob-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 1px 3px rgb(20 30 50 / 0.35);
+}
+
+/* Colour choice: one attribute on <html> moves every gel and rail hover together. */
+:root[data-theme-option-gel="blue"] {
+  --gel: #1f6fce;
+  --aqua-rail-hover-light: #2f6cbf;
+  --aqua-rail-hover-dark: #2c64ad;
+}
+:root[data-theme-option-gel="bondi"] {
+  --gel: #0d7480;
+  --aqua-rail-hover-light: #187580;
+  --aqua-rail-hover-dark: #16656f;
+}
+:root[data-theme-option-gel="graphite"] {
+  --gel: #575c64;
+  --aqua-rail-hover-light: #626871;
+  --aqua-rail-hover-dark: #4f545d;
+}
+:root[data-theme-option-gel="ruby"] {
+  --gel: #b02a22;
+  --aqua-rail-hover-light: #b63b33;
+  --aqua-rail-hover-dark: #9a2b24;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   Frame: brushed chrome, pinstripes and window panes
+   ═══════════════════════════════════════════════════════════════════════ */
+
+[data-mc="app-rail"] {
+  background-image:
+    linear-gradient(90deg, rgb(255 255 255 / 0.6), rgb(255 255 255 / 0.16) 55%, rgb(20 40 70 / 0.06)),
+    repeating-linear-gradient(180deg, rgb(255 255 255 / 0.16) 0 1px, rgb(255 255 255 / 0) 1px 3px);
+}
+
+:is([data-mc="window-toolbar"], [data-mc="tab-bar"], [data-mc="bottom-bar"]) {
+  background-image: linear-gradient(
+    180deg,
+    rgb(255 255 255 / 0.62) 0%,
+    rgb(255 255 255 / 0.2) 52%,
+    rgb(20 40 70 / 0.05) 100%
+  );
+}
+
+.theme-dark [data-mc="app-rail"] {
+  background-image:
+    linear-gradient(90deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.01) 55%, rgb(0 0 0 / 0.22)),
+    repeating-linear-gradient(180deg, rgb(255 255 255 / 0.03) 0 1px, rgb(255 255 255 / 0) 1px 3px);
+}
+
+.theme-dark :is([data-mc="window-toolbar"], [data-mc="tab-bar"], [data-mc="bottom-bar"]) {
+  background-image: linear-gradient(
+    180deg,
+    rgb(255 255 255 / 0.07) 0%,
+    rgb(255 255 255 / 0.02) 52%,
+    rgb(0 0 0 / 0.22) 100%
+  );
+}
+
+/* The source list's fine horizontal texture. */
+.theme-light [data-mc="sidebar"] {
+  background-image: repeating-linear-gradient(
+    180deg,
+    rgb(255 255 255 / 0.22) 0 1px,
+    rgb(255 255 255 / 0) 1px 3px
+  );
+}
+
+.theme-dark [data-mc="sidebar"] {
+  background-image: repeating-linear-gradient(
+    180deg,
+    rgb(255 255 255 / 0.014) 0 1px,
+    rgb(255 255 255 / 0) 1px 3px
+  );
+}
+
+:root:not([data-theme-option-pinstripes]) [data-mc="sidebar"] {
+  background-image: none;
+}
+
+[data-mc="page"] {
+  border: 1px solid var(--page-border-color);
+  box-shadow: var(--page-shadow);
+}
+
+[data-mc="page-header"] {
+  background-image: linear-gradient(180deg, #fbfcfe 0%, #e9edf2 52%, #dfe4ea 100%);
+  box-shadow: inset 0 1px 0 #ffffff, inset 0 -1px 0 rgb(20 40 70 / 0.07);
+}
+
+.theme-dark [data-mc="page-header"] {
+  background-image: linear-gradient(180deg, #2e343c 0%, #262c34 55%, #21262d 100%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), inset 0 -1px 0 rgb(0 0 0 / 0.32);
+}
+
+/* Rail hover: Option A Aqua gel capsule — 1px top highlight and crisp inner
+   edge without washing out the upper icon area; distinct from the full gloss
+   gel used for the active space. */
+[data-mc="app-rail"] ul a:not([aria-current="page"]):hover {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.35),
+    inset 0 0 0 1px rgb(0 40 100 / 0.35);
+}
+
+[data-mc="app-rail"] ul a:not([aria-current="page"]):hover svg {
+  filter: drop-shadow(0 -1px 0 rgb(0 0 0 / 0.25));
+}
+
+/* The current space in the rail uses a gel tile. */
+[data-mc="app-rail"] a[aria-current="page"] {
+  background-image: var(--aqua-sheen), var(--aqua-gel-fill);
+  color: var(--rail-item-active-color);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.5),
+    inset 0 -1px 2px rgb(255 255 255 / 0.22),
+    0 1px 2px rgb(10 35 75 / 0.3);
+}
+
+/* The current sidebar row is the source list's blue selection; hover stays
+   a flat tint with a crisp hairline so the two states never read alike. */
+[data-mc="nav-item"][data-active="false"]:hover {
+  box-shadow: inset 0 0 0 1px rgb(25 55 95 / 0.08);
+}
+
+.theme-dark [data-mc="nav-item"][data-active="false"]:hover {
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06);
+}
+
+:where(html) [data-mc="nav-item"][data-active="true"] {
+  background-color: var(--gel);
+  background-image: var(--aqua-row-gel);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.38),
+    inset 0 -1px 0 rgb(0 0 0 / 0.16);
+  --muted-foreground: rgb(255 255 255 / 0.86);
+  --faint-foreground: rgb(255 255 255 / 0.74);
+}
+
+/* ── Issue list ───────────────────────────────────────────────────────── */
+
+:where([data-mc="issue-row"][data-parity="odd"]:not([data-selected="true"])) {
+  background-color: rgb(30 60 100 / 0.022);
+}
+
+.theme-dark :where([data-mc="issue-row"][data-parity="odd"]:not([data-selected="true"])) {
+  background-color: rgb(255 255 255 / 0.018);
+}
+
+[data-mc="issue-group-header"] {
+  background-image:
+    linear-gradient(180deg, rgb(255 255 255 / 0.9) 0%, rgb(255 255 255 / 0.3) 48%, rgb(255 255 255 / 0) 49%),
+    linear-gradient(180deg, #eff2f6 0%, #e2e7ee 55%, #e9edf2 100%);
+  box-shadow: inset 0 1px 0 #ffffff, inset 0 -1px 0 rgb(20 40 70 / 0.08);
+}
+
+.theme-dark [data-mc="issue-group-header"] {
+  background-image:
+    linear-gradient(180deg, rgb(255 255 255 / 0.09) 0%, rgb(255 255 255 / 0.02) 48%, rgb(255 255 255 / 0) 49%),
+    linear-gradient(180deg, #30363e 0%, #262b32 55%, #2b3139 100%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), inset 0 -1px 0 rgb(0 0 0 / 0.34);
+}
+
+[data-mc="board-column"] {
+  border: 1px solid rgb(30 60 100 / 0.08);
+}
+
+.theme-dark [data-mc="board-column"] {
+  border-color: rgb(255 255 255 / 0.05);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   Controls: gel buttons, text wells, metal switches
+   ═══════════════════════════════════════════════════════════════════════ */
+
+[data-slot="button"][data-variant="default"],
+[data-slot="button"][data-variant="brand"] {
+  border: 1px solid var(--aqua-edge);
+  background-color: var(--button-primary);
+  background-image: var(--aqua-sheen), var(--aqua-gel-fill);
+  color: var(--button-primary-foreground);
+  text-shadow: 0 1px 1px rgb(8 38 78 / 0.45);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.55),
+    inset 0 -2px 5px rgb(255 255 255 / 0.26),
+    0 1px 2px rgb(17 52 105 / 0.35);
+}
+
+[data-slot="button"][data-variant="secondary"],
+[data-slot="button"][data-variant="outline"] {
+  border: 1px solid var(--aqua-metal-edge);
+  background-color: var(--secondary);
+  background-image: var(--aqua-metal);
+  color: var(--secondary-foreground);
+  text-shadow: 0 1px 0 rgb(255 255 255 / 0.8);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 1px 2px rgb(20 60 130 / 0.16);
+}
+
+.theme-dark [data-slot="button"][data-variant="secondary"],
+.theme-dark [data-slot="button"][data-variant="outline"] {
+  border-color: #5b6470;
+  background-image: var(--aqua-metal-dark);
+  text-shadow: 0 1px 1px rgb(0 0 0 / 0.5);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 1px 2px rgb(0 0 0 / 0.4);
+}
+
+[data-slot="button"][data-variant="destructive"] {
+  border: 1px solid #8e2118;
+  /* Keep the highlights dark enough for white labels, including on hover. */
+  background-color: #b5322a;
+  background-image: linear-gradient(
+    180deg,
+    #b5322a 0%,
+    #bf3c32 18%,
+    #b5322a 46%,
+    #9b221b 50%,
+    #b5322a 82%,
+    #bf3c32 100%
+  );
+  color: #ffffff;
+  text-shadow: 0 1px 1px rgb(90 10 10 / 0.45);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 1px 2px rgb(130 20 20 / 0.35);
+}
+
+/* Consistent tactile hover/active feedback across all gel and metal buttons. */
+[data-slot="button"]:is([data-variant="default"], [data-variant="brand"], [data-variant="destructive"]):not(:disabled):hover {
+  filter: brightness(1.05);
+}
+
+[data-slot="button"]:is([data-variant="secondary"], [data-variant="outline"]):not(:disabled):hover {
+  filter: brightness(1.03);
+}
+
+[data-slot="button"]:is(
+  [data-variant="default"],
+  [data-variant="brand"],
+  [data-variant="destructive"],
+  [data-variant="secondary"],
+  [data-variant="outline"]
+):not(:disabled):active {
+  filter: brightness(0.95);
+}
+
+/* Icons inside solid gel buttons always follow the button's white foreground,
+   so ancestor rules (such as empty-state icons) never wash them out. */
+[data-slot="button"]:is([data-variant="default"], [data-variant="brand"], [data-variant="destructive"]) svg {
+  color: inherit;
+}
+
+[data-slot="button"][data-variant="ghost"]:hover,
+[data-slot="button"][data-variant="ghost"][aria-expanded="true"] {
+  background-color: rgb(31 111 206 / 0.12);
+}
+
+.theme-dark [data-slot="button"][data-variant="ghost"]:hover,
+.theme-dark [data-slot="button"][data-variant="ghost"][aria-expanded="true"] {
+  background-color: rgb(108 176 247 / 0.18);
+}
+
+/* Text wells: white, inset, with the blue focus halo. */
+input[data-slot="input"],
+textarea[data-slot="textarea"],
+[data-mc="chat-input"],
+[data-mc="comment-composer"] {
+  border-color: var(--input);
+  background-color: var(--surface-raised);
+  background-image: linear-gradient(180deg, rgb(20 40 70 / 0.04), rgb(20 40 70 / 0) 32%);
+  box-shadow: inset 0 2px 3px rgb(20 40 70 / 0.15);
+}
+
+.theme-dark input[data-slot="input"],
+.theme-dark textarea[data-slot="textarea"],
+.theme-dark [data-mc="chat-input"],
+.theme-dark [data-mc="comment-composer"] {
+  background-image: linear-gradient(180deg, rgb(0 0 0 / 0.26), rgb(0 0 0 / 0) 38%);
+  box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.34);
+}
+
+/* Select triggers are raised Aqua popup buttons, distinct from inset text wells. */
+button[data-slot="select-trigger"] {
+  border-color: var(--aqua-metal-edge);
+  background-color: var(--secondary);
+  background-image: var(--aqua-metal);
+  color: var(--secondary-foreground);
+  text-shadow: 0 1px 0 rgb(255 255 255 / 0.8);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 1px 2px rgb(20 60 130 / 0.16);
+}
+
+.theme-dark button[data-slot="select-trigger"] {
+  border-color: #5b6470;
+  background-image: var(--aqua-metal-dark);
+  text-shadow: 0 1px 1px rgb(0 0 0 / 0.5);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 1px 2px rgb(0 0 0 / 0.4);
+}
+
+button[data-slot="select-trigger"]:not(:disabled):hover {
+  filter: brightness(1.03);
+}
+
+button[data-slot="select-trigger"]:not(:disabled):active {
+  filter: brightness(0.95);
+}
+
+/* The Aqua focus: blue edge plus a soft halo, on :focus as well as
+   :focus-visible, so clicking a field shows it too. */
+input[data-slot="input"]:is(:focus, :focus-visible),
+textarea[data-slot="textarea"]:is(:focus, :focus-visible),
+[data-mc="chat-input"]:focus-within,
+[data-mc="comment-composer"]:focus-within {
+  border-color: var(--ring);
+  box-shadow:
+    inset 0 2px 3px rgb(20 40 70 / 0.08),
+    0 0 0 3px rgb(108 176 247 / 0.6);
+}
+
+.theme-dark input[data-slot="input"]:is(:focus, :focus-visible),
+.theme-dark textarea[data-slot="textarea"]:is(:focus, :focus-visible),
+.theme-dark [data-mc="chat-input"]:focus-within,
+.theme-dark [data-mc="comment-composer"]:focus-within {
+  box-shadow:
+    inset 0 2px 4px rgb(0 0 0 / 0.34),
+    0 0 0 3px rgb(108 176 247 / 0.55);
+}
+
+button[data-slot="select-trigger"]:is(:focus, :focus-visible) {
+  border-color: var(--ring);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.8),
+    0 0 0 3px rgb(108 176 247 / 0.6);
+}
+
+.theme-dark button[data-slot="select-trigger"]:is(:focus, :focus-visible) {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.14),
+    0 0 0 3px rgb(108 176 247 / 0.55);
+}
+
+/* Checkbox: dark unchecked rule sits before checked, and checked forces white
+   checkmark ink so dark mode's --primary-foreground never turns it dark navy. */
+[data-slot="checkbox"] {
+  border: 1px solid var(--aqua-metal-edge);
+  background-image: linear-gradient(180deg, #ffffff 0%, #e8ebef 55%, #dcdfe4 100%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 1px 2px rgb(20 30 50 / 0.2);
+}
+
+.theme-dark [data-slot="checkbox"] {
+  border-color: #59616d;
+  background-image: linear-gradient(180deg, #4a525e 0%, #3a424d 55%, #333941 100%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 1px 2px rgb(0 0 0 / 0.4);
+}
+
+:is(.theme-light, .theme-dark) [data-slot="checkbox"]:is([data-state="checked"], [data-checked]) {
+  border-color: var(--aqua-edge);
+  background-color: var(--gel);
+  background-image: var(--aqua-gel-fill);
+  color: #ffffff;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.45), 0 1px 2px rgb(20 60 130 / 0.3);
+}
+
+[data-slot="checkbox"]:not(:disabled):hover {
+  filter: brightness(1.04);
+}
+
+[data-slot="checkbox"]:not(:disabled):active {
+  filter: brightness(0.95);
+}
+
+[data-slot="switch"] {
+  border-color: var(--switch-border-color);
+  box-shadow: inset 0 2px 3px rgb(20 30 50 / 0.22);
+}
+
+[data-slot="switch"][data-checked] {
+  border-color: var(--aqua-edge);
+  background-color: var(--gel);
+  background-image: linear-gradient(180deg, var(--aqua-gel-light) 0%, var(--gel) 38%, var(--gel) 100%);
+}
+
+[data-slot="switch-thumb"] {
+  background-image: var(--aqua-knob);
+  box-shadow: var(--aqua-knob-shadow);
+}
+
+[data-slot="slider-track"] {
+  background-color: #d7dbe2;
+  box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.22);
+}
+
+[data-slot="slider-range"] {
+  background-image: linear-gradient(180deg, var(--aqua-gel-hi), var(--gel) 52%, var(--aqua-gel-light));
+  box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.65);
+}
+
+[data-slot="slider-thumb"] {
+  border-color: var(--aqua-metal-edge);
+  background-image: var(--aqua-knob);
+  box-shadow: var(--aqua-knob-shadow);
+}
+
+[data-slot="slider-thumb"]:hover {
+  filter: brightness(1.03);
+}
+
+[data-slot="slider-thumb"]:active {
+  filter: brightness(0.97);
+}
+
+.theme-dark [data-slot="slider-track"] {
+  background-color: #3a414b;
+  box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.5);
+}
+
+.theme-dark [data-slot="slider-thumb"] {
+  border-color: #59616d;
+}
+
+/* The progress bar is the striped Aqua barber pole. */
+@keyframes aqua-progress-stripes {
+  from {
+    background-position: 0 0, 0 0;
+  }
+  to {
+    background-position: 17px 0, 0 0;
+  }
+}
+
+/* Only the track is the groove; the root also holds the label. */
+[data-slot="progress-track"] {
+  background-color: #d7dbe2;
+  box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.22);
+}
+
+[data-slot="progress-indicator"] {
+  background-color: var(--gel);
+  background-image:
+    repeating-linear-gradient(
+      135deg,
+      rgb(255 255 255 / 0.3) 0 6px,
+      rgb(255 255 255 / 0) 6px 12px
+    ),
+    linear-gradient(180deg, var(--aqua-gel-hi), var(--gel) 60%, var(--aqua-gel-light));
+  background-size: 17px 100%, 100% 100%;
+  box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.6);
+  animation: aqua-progress-stripes 0.9s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="progress-indicator"] {
+    animation: none;
+  }
+}
+
+.theme-dark [data-slot="progress-track"] {
+  background-color: #3a414b;
+  box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.5);
+}
+
+/* Segmented tabs: the active segment is a gel key. */
+[data-slot="tabs-list"][data-variant="default"] {
+  background-color: var(--muted);
+  box-shadow: inset 0 1px 2px rgb(20 40 70 / 0.12);
+}
+
+[data-slot="tabs-list"][data-variant="default"] [data-slot="tabs-indicator"] {
+  border: 1px solid var(--aqua-edge);
+  background-color: var(--gel);
+  background-image: var(--aqua-sheen), var(--aqua-gel-fill);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5), 0 1px 2px rgb(20 50 95 / 0.28);
+}
+
+[data-slot="tabs-list"][data-variant="default"] [data-slot="tabs-trigger"]:not([data-active]):hover {
+  color: var(--foreground);
+}
+
+[data-slot="tabs-list"][data-variant="default"] [data-slot="tabs-trigger"][data-active] {
+  color: #ffffff;
+  text-shadow: 0 1px 1px rgb(8 38 78 / 0.4);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   Menus, dialogs, notifications
+   ═══════════════════════════════════════════════════════════════════════ */
+
+:is(
+  [data-slot="dropdown-menu-content"],
+  [data-slot="dropdown-menu-sub-content"],
+  [data-slot="context-menu-content"],
+  [data-slot="context-menu-sub-content"],
+  [data-slot="select-content"],
+  [data-slot="popover-content"],
+  [data-slot="hover-card-content"],
+  [data-slot="command"]
+) {
+  border: 1px solid var(--surface-border);
+  background-color: var(--surface-raised);
+  box-shadow: var(--menu-shadow);
+}
+
+:is(
+  [data-slot="dropdown-menu-content"],
+  [data-slot="dropdown-menu-sub-content"],
+  [data-slot="context-menu-content"],
+  [data-slot="context-menu-sub-content"],
+  [data-slot="select-content"]
+) {
+  background-image: linear-gradient(180deg, rgb(255 255 255 / 0.55), rgb(255 255 255 / 0) 26%);
+}
+
+.theme-dark :is(
+  [data-slot="dropdown-menu-content"],
+  [data-slot="dropdown-menu-sub-content"],
+  [data-slot="context-menu-content"],
+  [data-slot="context-menu-sub-content"],
+  [data-slot="select-content"]
+) {
+  background-image: linear-gradient(180deg, rgb(255 255 255 / 0.05), rgb(255 255 255 / 0) 26%);
+}
+
+:where(html) [data-slot="dropdown-menu-item"][data-highlighted],
+:where(html) [data-slot="dropdown-menu-sub-trigger"]:is([data-highlighted], [data-popup-open], [data-open], [data-state="open"]),
+:where(html) [data-slot="context-menu-item"][data-highlighted],
+:where(html) [data-slot="context-menu-sub-trigger"]:is([data-highlighted], [data-popup-open], [data-open], [data-state="open"]),
+:where(html) [data-slot="dropdown-menu-checkbox-item"][data-highlighted],
+:where(html) [data-slot="dropdown-menu-radio-item"][data-highlighted],
+:where(html) [data-slot="select-item"][data-highlighted],
+:where(html) [data-mc="palette-item"][data-selected="true"] {
+  background-color: var(--gel);
+  background-image: var(--aqua-row-gel);
+  color: #ffffff;
+  --muted-foreground: rgb(255 255 255 / 0.84);
+  --faint-foreground: rgb(255 255 255 / 0.72);
+}
+
+/* Destructive menu items highlight in Aqua red gel instead of blue. */
+:where(html) [data-slot="dropdown-menu-item"][data-variant="destructive"][data-highlighted],
+:where(html) [data-slot="context-menu-item"][data-variant="destructive"][data-highlighted] {
+  background-color: #b82c23;
+  background-image: linear-gradient(180deg, #df786e 0%, #cb3e34 22%, #b82c23 52%, #a82219 78%, #d4584e 100%);
+  color: #ffffff;
+  --muted-foreground: rgb(255 255 255 / 0.86);
+  --faint-foreground: rgb(255 255 255 / 0.74);
+}
+
+[data-slot="dialog-content"],
+[data-slot="alert-dialog-content"],
+[data-slot="sheet-content"] {
+  border: 1px solid var(--surface-border);
+  background-color: var(--surface-raised);
+  background-image: linear-gradient(180deg, rgb(255 255 255 / 0.75) 0%, rgb(255 255 255 / 0) 34%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.85),
+    var(--floating-shadow);
+}
+
+.theme-dark [data-slot="dialog-content"],
+.theme-dark [data-slot="alert-dialog-content"],
+.theme-dark [data-slot="sheet-content"] {
+  background-image: linear-gradient(180deg, rgb(255 255 255 / 0.06) 0%, rgb(255 255 255 / 0) 34%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.08),
+    var(--floating-shadow);
+}
+
+/* The command palette wears a single Aqua window frame on its DialogContent
+   host (no double inner border) with edge-to-edge square selection bands.
+   Because search-command passes Tailwind's `rounded-xl!` (which inlines
+   `calc(var(--radius) * 1.5) !important` in @layer utilities), retuning
+   `--radius` on the host yields an exact 14px corner while resetting it on
+   the palette root preserves inner control radii. */
+[data-slot="dialog-content"]:has([data-mc="command-palette"]) {
+  --radius: calc(14px / 1.5);
+  border: 1px solid #82868e;
+  background-color: #f7f8fa;
+  background-image: none;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    0 20px 50px rgb(20 30 50 / 0.45),
+    0 4px 12px rgb(20 30 50 / 0.25);
+}
+
+.theme-dark [data-slot="dialog-content"]:has([data-mc="command-palette"]) {
+  border-color: #0b0d10;
+  background-color: #2b3038;
+  background-image: none;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.12),
+    inset 0 0 0 1px rgb(255 255 255 / 0.06),
+    0 24px 56px rgb(0 0 0 / 0.68),
+    0 4px 14px rgb(0 0 0 / 0.48);
+}
+
+[data-mc="command-palette"] {
+  --radius: 0.5rem;
+  border: 0;
+  border-radius: inherit;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.theme-light [data-mc="command-palette"] > :first-child {
+  background-color: #ffffff;
+}
+
+[data-mc="command-palette"] [cmdk-list] {
+  padding-block: 6px;
+}
+
+[data-mc="command-palette"] [cmdk-group] {
+  padding: 0;
+}
+
+[data-mc="command-palette"] [cmdk-group-heading] {
+  padding: 8px 16px 4px;
+  color: var(--muted-foreground);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  box-shadow: none;
+}
+
+[data-mc="command-palette"] [cmdk-group]:not(:first-child) [cmdk-group-heading] {
+  padding-top: 8px;
+}
+
+[data-mc="palette-item"] {
+  min-height: calc(var(--issue-row-height) - 4px);
+  padding: 6px 16px;
+  border-radius: 0;
+  color: var(--foreground);
+}
+
+[data-mc="palette-item"][data-selected="true"] {
+  box-shadow: none;
+}
+
+[data-mc="palette-item"] [data-slot="kbd"] {
+  border-color: rgb(60 80 110 / 0.28);
+}
+
+[data-slot="dialog-overlay"],
+[data-slot="alert-dialog-overlay"],
+[data-slot="sheet-overlay"] {
+  background-color: rgb(28 38 52 / 0.34);
+}
+
+/* The classic Aqua help tag. The fill is the app's --tooltip-fill, resolved
+   on the positioner in the page theme: reading --tooltip here would take the
+   popup's own .dark scope and paint it black. */
+[data-slot="tooltip-content"] {
+  border: 1px solid #9a9a6e;
+  border-radius: 3px;
+  background-image: none;
+  color: var(--tooltip-foreground);
+  box-shadow: var(--tooltip-shadow);
+  padding: 3px 8px;
+  font-size: 11px;
+  line-height: 1.35;
+  text-shadow: none;
+}
+
+/* Notices: the Aqua alert panel, floated.
+   Selectors include `[data-sonner-toaster] li[data-sonner-toast][data-styled="true"]`
+   so they beat Sonner's dark-mode close/cancel rules (0,5,0) and richColors
+   rules (0,3,0) and cover plain toasts without `data-type`. Custom JSX toasts
+   (`data-styled="false"`) are styled as Aqua note panels below. */
+[data-mc="toaster"] [data-sonner-toaster] {
+  font: inherit;
+}
+
+[data-mc="toaster"] [data-sonner-toaster] li[data-sonner-toast][data-styled="true"] {
+  --aqua-toast-bg: #f4f9fe;
+  --aqua-toast-fill: linear-gradient(180deg, #f4f9fe 0%, #e2eefb 100%);
+  --aqua-toast-edge: #93a7c2;
+  --aqua-toast-ink: #2c3e55;
+  --aqua-toast-icon: #1c5fb8;
+  --aqua-toast-chip: #eef5fd;
+  padding: 12px 14px;
+  gap: 10px;
+  border: 1px solid var(--aqua-toast-edge);
+  border-radius: 8px;
+  background-color: var(--aqua-toast-bg);
+  background-image: var(--aqua-toast-fill);
+  color: var(--aqua-toast-ink);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.8),
+    0 3px 12px rgb(20 35 55 / 0.18);
+}
+
+[data-mc="toaster"] [data-sonner-toaster] li[data-sonner-toast][data-styled="true"][data-type="success"] {
+  --aqua-toast-bg: #f3fbf5;
+  --aqua-toast-fill: linear-gradient(180deg, #f3fbf5 0%, #dcf2e2 100%);
+  --aqua-toast-edge: #8fb89a;
+  --aqua-toast-ink: #1f4d2e;
+  --aqua-toast-icon: #2a7d48;
+  --aqua-toast-chip: #eaf7ee;
+}
+
+[data-mc="toaster"] [data-sonner-toaster] li[data-sonner-toast][data-styled="true"][data-type="warning"] {
+  --aqua-toast-bg: #fffbe3;
+  --aqua-toast-fill: linear-gradient(180deg, #fffbe3 0%, #fdf2b8 100%);
+  --aqua-toast-edge: #c2b06e;
+  --aqua-toast-ink: #574817;
+  --aqua-toast-icon: #8f7412;
+  --aqua-toast-chip: #fdf6cd;
+}
+
+[data-mc="toaster"] [data-sonner-toaster] li[data-sonner-toast][data-styled="true"][data-type="error"] {
+  --aqua-toast-bg: #fdf2f1;
+  --aqua-toast-fill: linear-gradient(180deg, #fdf2f1 0%, #f9dcd8 100%);
+  --aqua-toast-edge: #d9958d;
+  --aqua-toast-ink: #74251e;
+  --aqua-toast-icon: #a81f1f;
+  --aqua-toast-chip: #fbe6e3;
+}
+
+/* Aqua Graphite keeps the same flavours, tinted for a dark panel. */
+.theme-dark [data-mc="toaster"] [data-sonner-toaster] li[data-sonner-toast][data-styled="true"] {
+  --aqua-toast-bg: #1d2938;
+  --aqua-toast-fill: linear-gradient(180deg, #1d2938 0%, #243447 100%);
+  --aqua-toast-edge: #4a6a91;
+  --aqua-toast-ink: #dbe9fb;
+  --aqua-toast-icon: #8ab8f0;
+  --aqua-toast-chip: #26364a;
+  background-color: var(--aqua-toast-bg);
+  background-image: var(--aqua-toast-fill);
+  border-color: var(--aqua-toast-edge);
+  color: var(--aqua-toast-ink);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.08),
+    0 6px 20px rgb(0 0 0 / 0.5);
+}
+
+.theme-dark [data-mc="toaster"] [data-sonner-toaster] li[data-sonner-toast][data-styled="true"][data-type="success"] {
+  --aqua-toast-bg: #1b2c21;
+  --aqua-toast-fill: linear-gradient(180deg, #1b2c21 0%, #22382a 100%);
+  --aqua-toast-edge: #3f6b4c;
+  --aqua-toast-ink: #d9f0df;
+  --aqua-toast-icon: #7fd39a;
+  --aqua-toast-chip: #24382b;
+}
+
+.theme-dark [data-mc="toaster"] [data-sonner-toaster] li[data-sonner-toast][data-styled="true"][data-type="warning"] {
+  --aqua-toast-bg: #2e2713;
+  --aqua-toast-fill: linear-gradient(180deg, #2e2713 0%, #382e19 100%);
+  --aqua-toast-edge: #6d5b2b;
+  --aqua-toast-ink: #f5e6bb;
+  --aqua-toast-icon: #e8bd7a;
+  --aqua-toast-chip: #39301b;
+}
+
+.theme-dark [data-mc="toaster"] [data-sonner-toaster] li[data-sonner-toast][data-styled="true"][data-type="error"] {
+  --aqua-toast-bg: #321f1d;
+  --aqua-toast-fill: linear-gradient(180deg, #321f1d 0%, #3c2523 100%);
+  --aqua-toast-edge: #6d3b36;
+  --aqua-toast-ink: #f8ddd8;
+  --aqua-toast-icon: #f0998e;
+  --aqua-toast-chip: #3d2725;
+}
+
+/* Title over description, as the alert does (covers both typed and plain toasts). */
+[data-mc="toaster"] [data-sonner-toaster] li[data-sonner-toast][data-styled="true"] [data-title] {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--aqua-toast-ink);
+  text-shadow: 0 1px 0 rgb(255 255 255 / 0.55);
+}
+
+[data-mc="toaster"] [data-sonner-toaster] li[data-sonner-toast][data-styled="true"] [data-description] {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--aqua-toast-ink);
+  opacity: 0.88;
+}
+
+[data-mc="toaster"] [data-sonner-toaster] li[data-sonner-toast][data-styled="true"] [data-content] {
+  gap: 3px;
+}
+
+[data-mc="toaster"] [data-sonner-toaster] li[data-sonner-toast][data-styled="true"] [data-icon] {
+  margin-left: 0;
+  margin-right: 0;
+  margin-top: 1px;
+  color: var(--aqua-toast-icon);
+}
+
+[data-mc="toaster"] [data-sonner-toaster] li[data-sonner-toast][data-styled="true"] [data-icon] svg {
+  color: var(--aqua-toast-icon);
+}
+
+.theme-dark [data-mc="toaster"] [data-sonner-toaster] li[data-sonner-toast][data-styled="true"] [data-title] {
+  text-shadow: none;
+}
+
+/* Close and action chips sit on the tinted panel, not on the page. */
+[data-mc="toaster"] [data-sonner-toaster] li[data-sonner-toast][data-styled="true"] [data-close-button] {
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--aqua-toast-edge);
+  background: var(--aqua-toast-chip);
+  color: var(--aqua-toast-ink);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6);
+}
+
+.theme-dark [data-mc="toaster"] [data-sonner-toaster] li[data-sonner-toast][data-styled="true"] [data-close-button] {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14);
+}
+
+:is(.theme-light, .theme-dark) [data-mc="toaster"] [data-sonner-toaster] li[data-sonner-toast][data-styled="true"] [data-close-button]:hover {
+  background: #ffffff;
+  border-color: var(--aqua-toast-edge);
+  color: #1c2530;
+}
+
+[data-mc="toaster"] [data-sonner-toaster] li[data-sonner-toast][data-styled="true"] [data-button] {
+  height: 22px;
+  padding: 0 9px;
+  border: 1px solid var(--aqua-toast-edge);
+  border-radius: 999px;
+  background-color: #eef1f6;
+  background-image: linear-gradient(180deg, #ffffff 0%, #e6ebf2 100%);
+  color: var(--aqua-toast-ink);
+  font-size: 12px;
+  font-weight: 600;
+  text-shadow: 0 1px 0 rgb(255 255 255 / 0.7);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9);
+}
+
+[data-mc="toaster"] [data-sonner-toaster] li[data-sonner-toast][data-styled="true"] [data-cancel] {
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background-color: transparent;
+  color: var(--aqua-toast-ink);
+}
+
+.theme-dark [data-mc="toaster"] [data-sonner-toaster] li[data-sonner-toast][data-styled="true"] [data-button] {
+  background-color: rgb(255 255 255 / 0.14);
+  background-image: none;
+  text-shadow: none;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12);
+}
+
+.theme-dark [data-mc="toaster"] [data-sonner-toaster] li[data-sonner-toast][data-styled="true"] [data-cancel] {
+  background-color: transparent;
+}
+
+/* Custom JSX toasts (e.g. create-issue created / duplicate cards, `data-styled="false"`):
+   re-scope popover/border/ink tokens to the Aqua note panel and paint the
+   matching gradient + specular bevel on the inner card without disturbing
+   standard `data-styled="true"` toasts. Sonner 2.x wraps `toast.jsx` inside
+   unstyled `div[data-content] > div[data-title]`, so target that inner card
+   (plus bare direct-child cards without `data-content`/`data-icon`) instead of
+   painting the square `div[data-content]` wrapper. */
+[data-mc="toaster"] [data-sonner-toaster] li[data-sonner-toast][data-styled="false"] {
+  --aqua-toast-bg: #f4f9fe;
+  --aqua-toast-fill: linear-gradient(180deg, #f4f9fe 0%, #e2eefb 100%);
+  --aqua-toast-edge: #93a7c2;
+  --aqua-toast-ink: #2c3e55;
+  --popover: var(--aqua-toast-bg);
+  --popover-foreground: var(--aqua-toast-ink);
+  --border: var(--aqua-toast-edge);
+  --muted-foreground: #3b4f68;
+}
+
+/* Darken light-mode --primary slightly inside custom toasts so `text-primary`
+   clears WCAG AA (4.5:1) over the lower #e2eefb gradient stop on all 4 gels. */
+.theme-light [data-mc="toaster"] [data-sonner-toaster] li[data-sonner-toast][data-styled="false"] {
+  --primary: color-mix(in oklab, var(--gel) 86%, black);
+}
+
+[data-mc="toaster"] [data-sonner-toaster] li[data-sonner-toast][data-styled="false"] > div[data-content] > div[data-title] > div,
+[data-mc="toaster"] [data-sonner-toaster] li[data-sonner-toast][data-styled="false"] > div:not([data-content]):not([data-icon]) {
+  background-color: var(--aqua-toast-bg);
+  background-image: var(--aqua-toast-fill);
+  border-color: var(--aqua-toast-edge);
+  color: var(--aqua-toast-ink);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.8),
+    0 3px 12px rgb(20 35 55 / 0.18);
+}
+
+.theme-dark [data-mc="toaster"] [data-sonner-toaster] li[data-sonner-toast][data-styled="false"] {
+  --aqua-toast-bg: #1d2938;
+  --aqua-toast-fill: linear-gradient(180deg, #1d2938 0%, #243447 100%);
+  --aqua-toast-edge: #4a6a91;
+  --aqua-toast-ink: #dbe9fb;
+  --popover: var(--aqua-toast-bg);
+  --popover-foreground: var(--aqua-toast-ink);
+  --border: var(--aqua-toast-edge);
+  --muted-foreground: #b7cbe2;
+}
+
+.theme-dark [data-mc="toaster"] [data-sonner-toaster] li[data-sonner-toast][data-styled="false"] > div[data-content] > div[data-title] > div,
+.theme-dark [data-mc="toaster"] [data-sonner-toaster] li[data-sonner-toast][data-styled="false"] > div:not([data-content]):not([data-icon]) {
+  background-color: var(--aqua-toast-bg);
+  background-image: var(--aqua-toast-fill);
+  border-color: var(--aqua-toast-edge);
+  color: var(--aqua-toast-ink);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.08),
+    0 6px 20px rgb(0 0 0 / 0.5);
+}
+
+/* Re-tint circular status chips inside custom toasts to Aqua success/warning tokens. */
+[data-mc="toaster"] [data-sonner-toaster] li[data-sonner-toast][data-styled="false"] .rounded-full.text-emerald-500 {
+  background-color: #eaf7ee;
+  color: #2a7d48;
+  box-shadow: inset 0 0 0 1px rgb(42 125 72 / 0.25);
+}
+
+[data-mc="toaster"] [data-sonner-toaster] li[data-sonner-toast][data-styled="false"] .rounded-full.text-amber-500 {
+  background-color: #fdf6cd;
+  color: #98620f;
+  box-shadow: inset 0 0 0 1px rgb(152 98 15 / 0.28);
+}
+
+.theme-dark [data-mc="toaster"] [data-sonner-toaster] li[data-sonner-toast][data-styled="false"] .rounded-full.text-emerald-500 {
+  background-color: #24382b;
+  color: #7fd39a;
+  box-shadow: inset 0 0 0 1px rgb(127 211 154 / 0.28);
+}
+
+.theme-dark [data-mc="toaster"] [data-sonner-toaster] li[data-sonner-toast][data-styled="false"] .rounded-full.text-amber-500 {
+  background-color: #39301b;
+  color: #e8bd7a;
+  box-shadow: inset 0 0 0 1px rgb(232 189 122 / 0.28);
+}
+
+/* Cards and avatars pick up the same metal and gloss. */
+[data-slot="card"] {
+  border: 1px solid var(--surface-border);
+  box-shadow: var(--surface-shadow);
+}
+
+[data-mc="label-chip"] {
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.22),
+    0 1px 1px rgb(20 40 70 / 0.1);
+}
+
+/* Aqua keycaps. The cap and its glyph take their ink from the surface they
+   sit on, so a keycap on a filled button or a selected row is a translucent
+   cap with white glyphs instead of a white cap the glyphs vanish into. */
+[data-slot="kbd"] {
+  border: 1px solid var(--aqua-kbd-edge, var(--surface-border));
+  background-color: transparent;
+  background-image: var(--aqua-kbd-fill, linear-gradient(180deg, #ffffff 0%, #e8ebef 60%, #dfe3e8 100%));
+  color: var(--aqua-kbd-ink, var(--muted-foreground));
+  box-shadow: var(--aqua-kbd-shadow, inset 0 1px 0 #ffffff, 0 1px 0 rgb(20 40 70 / 0.12));
+}
+
+.theme-dark [data-slot="kbd"] {
+  border-color: var(--aqua-kbd-edge, #59616d);
+  background-image: var(--aqua-kbd-fill, linear-gradient(180deg, #444b56 0%, #363c45 60%, #31363e 100%));
+  color: var(--aqua-kbd-ink, #cfd5dd);
+  box-shadow: var(--aqua-kbd-shadow, inset 0 1px 0 rgb(255 255 255 / 0.12), 0 1px 0 rgb(0 0 0 / 0.4));
+}
+
+/* Surfaces that paint white text hand the keycap white ink. */
+[data-slot="button"]:is([data-variant="default"], [data-variant="brand"], [data-variant="destructive"]),
+[data-mc="palette-item"][data-selected="true"],
+[data-slot="dropdown-menu-item"][data-highlighted],
+[data-slot="dropdown-menu-sub-trigger"]:is([data-highlighted], [data-popup-open], [data-open], [data-state="open"]),
+[data-slot="context-menu-item"][data-highlighted],
+[data-slot="context-menu-sub-trigger"]:is([data-highlighted], [data-popup-open], [data-open], [data-state="open"]),
+[data-slot="dropdown-menu-checkbox-item"][data-highlighted],
+[data-slot="dropdown-menu-radio-item"][data-highlighted],
+[data-slot="select-item"][data-highlighted],
+[data-mc="nav-item"][data-active="true"] {
+  --aqua-kbd-fill: linear-gradient(180deg, rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.07));
+  --aqua-kbd-edge: rgb(255 255 255 / 0.42);
+  --aqua-kbd-ink: #ffffff;
+  --aqua-kbd-shadow: inset 0 1px 0 rgb(255 255 255 / 0.28);
+}
+
+/* A keycap on the yellow help tag stays light in both modes. */
+[data-slot="tooltip-content"] [data-slot="kbd"] {
+  color: var(--tooltip-foreground);
+  background-image: linear-gradient(180deg, #ffffff 0%, #f4f2dd 62%, #eae7cd 100%);
+}
+
+/* Alert panels: Aqua soft tinted notice sheet matching the Toast language. */
+[data-slot="alert"] {
+  border-color: #93a7c2;
+  background-color: #f4f9fe;
+  background-image: linear-gradient(180deg, #f4f9fe 0%, #e2eefb 100%);
+  color: #2c3e55;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.8), 0 1px 3px rgb(20 30 50 / 0.1);
+}
+
+[data-slot="alert"] [data-slot="alert-title"] {
+  font-weight: 700;
+  color: #2c3e55;
+  text-shadow: 0 1px 0 rgb(255 255 255 / 0.6);
+}
+
+[data-slot="alert"] [data-slot="alert-description"] {
+  color: #364b66;
+}
+
+[data-slot="alert"]:is([data-variant="destructive"], .text-destructive) {
+  border-color: #d9958d;
+  background-color: #fdf2f1;
+  background-image: linear-gradient(180deg, #fdf2f1 0%, #fadfdc 100%);
+  color: #74251e;
+}
+
+[data-slot="alert"]:is([data-variant="destructive"], .text-destructive) [data-slot="alert-title"],
+[data-slot="alert"]:is([data-variant="destructive"], .text-destructive) [data-slot="alert-description"] {
+  color: #74251e;
+}
+
+.theme-dark [data-slot="alert"] {
+  border-color: #4a6a91;
+  background-color: #1d2938;
+  background-image: linear-gradient(180deg, #1d2938 0%, #243447 100%);
+  color: #dbe9fb;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 2px 6px rgb(0 0 0 / 0.35);
+}
+
+.theme-dark [data-slot="alert"] [data-slot="alert-title"] {
+  color: #dbe9fb;
+  text-shadow: none;
+}
+
+.theme-dark [data-slot="alert"] [data-slot="alert-description"] {
+  color: #bdd3ee;
+}
+
+.theme-dark [data-slot="alert"]:is([data-variant="destructive"], .text-destructive) {
+  border-color: #6d3b36;
+  background-color: #321f1d;
+  background-image: linear-gradient(180deg, #321f1d 0%, #3c2523 100%);
+  color: #f8ddd8;
+}
+
+.theme-dark [data-slot="alert"]:is([data-variant="destructive"], .text-destructive) [data-slot="alert-title"],
+.theme-dark [data-slot="alert"]:is([data-variant="destructive"], .text-destructive) [data-slot="alert-description"] {
+  color: #f8ddd8;
+}
+
+/* The editor's floating toolbar and menus are Aqua menus. */
+[data-mc="editor-toolbar"],
+[data-mc="editor-menu"] {
+  border: 1px solid var(--surface-border);
+  background-color: var(--surface-raised);
+  background-image: linear-gradient(180deg, rgb(255 255 255 / 0.5), rgb(255 255 255 / 0) 30%);
+  box-shadow: var(--menu-shadow);
+}
+
+.theme-dark [data-mc="editor-toolbar"],
+.theme-dark [data-mc="editor-menu"] {
+  background-image: linear-gradient(180deg, rgb(255 255 255 / 0.05), rgb(255 255 255 / 0) 30%);
+}
+
+[data-mc="avatar"] {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.6),
+    0 0 0 1px rgb(30 60 100 / 0.14);
+}
+
+.theme-dark [data-mc="avatar"] {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.14),
+    0 0 0 1px rgb(255 255 255 / 0.14);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   Chat: the conversation window
+   ═══════════════════════════════════════════════════════════════════════ */
+
+[data-mc="chat-window"] {
+  border: 1px solid var(--aqua-window-edge);
+  border-radius: 12px;
+  background-color: var(--aqua-chat-pane);
+  background-image: linear-gradient(180deg, rgb(255 255 255 / 0.82), rgb(255 255 255 / 0) 92px);
+  background-repeat: no-repeat;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.7),
+    var(--floating-shadow);
+}
+
+.theme-dark [data-mc="chat-window"] {
+  background-image: linear-gradient(180deg, rgb(255 255 255 / 0.06), rgb(255 255 255 / 0) 92px);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.07),
+    var(--floating-shadow);
+}
+
+[data-mc="chat-input"] {
+  border-radius: 10px;
+}
+
+/* A user message is the blue chat bubble. */
+:where(html) [data-mc="chat-bubble"] {
+  position: relative;
+  isolation: isolate;
+  border-radius: 18px;
+  background-color: var(--aqua-me-base);
+  background-image: var(--aqua-me);
+  color: var(--aqua-me-text);
+  --foreground: var(--aqua-me-text);
+  --link-color: #0d3f76;
+  --code-block-background: rgb(255 255 255 / 0.5);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.75),
+    0 1px 2px rgb(30 60 110 / 0.2);
+  margin-bottom: 2px;
+}
+
+.theme-dark [data-mc="chat-bubble"] {
+  --link-color: #d9ecff;
+  --code-block-background: rgb(0 0 0 / 0.26);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.14),
+    0 1px 2px rgb(0 0 0 / 0.35);
+}
+
+/* Draw both tails inside the bottom corners. Match the full-height fill
+   so wrapping and gloss changes leave no seam. */
+[data-mc="chat-bubble"]::before,
+[data-mc="chat-message"][data-role="assistant"] [data-mc="content"]::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  top: 0;
+  bottom: 0;
+  width: 18px;
+  background: inherit;
+  border-bottom-left-radius: 15px 13px;
+  clip-path: polygon(
+    0 calc(100% - 18px), 12px calc(100% - 18px),
+    12px calc(100% - 9px), 13px calc(100% - 5px),
+    15px calc(100% - 2px), 100% 100%, 0 100%
+  );
+}
+
+[data-mc="chat-bubble"]::before {
+  right: 0;
+}
+
+/* An assistant reply is the orange "them" bubble. */
+[data-mc="chat-message"][data-role="assistant"] [data-mc="content"] {
+  position: relative;
+  isolation: isolate;
+  width: fit-content;
+  max-width: 100%;
+  margin: 2px 0 4px;
+  padding: 0.55rem 0.95rem;
+  border-radius: 18px;
+  background-color: var(--aqua-them-base);
+  background-image: var(--aqua-them);
+  color: var(--aqua-them-text);
+  --foreground: var(--aqua-them-text);
+  --muted-foreground: color-mix(in oklab, var(--aqua-them-text) 74%, var(--aqua-them-base));
+  --link-color: #7a3d00;
+  --code-block-background: rgb(255 255 255 / 0.55);
+  --code-block-border: 1px solid rgb(130 85 35 / 0.22);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.7),
+    0 1px 2px rgb(120 70 20 / 0.18);
+}
+
+.theme-dark [data-mc="chat-message"][data-role="assistant"] [data-mc="content"] {
+  --link-color: #ffd08a;
+  --code-block-background: rgb(0 0 0 / 0.3);
+  --code-block-border: 1px solid rgb(255 255 255 / 0.12);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.1),
+    0 1px 2px rgb(0 0 0 / 0.3);
+}
+
+[data-mc="chat-message"][data-role="assistant"] [data-mc="content"]::before {
+  left: 0;
+  transform: scaleX(-1);
+}
+
+/* Tighter margins inside a bubble, so two lines read as one message. */
+[data-mc="chat-bubble"] > [data-mc="content"] > :first-child,
+[data-mc="chat-message"][data-role="assistant"] [data-mc="content"] > :first-child {
+  margin-top: 0;
+}
+
+[data-mc="chat-bubble"] > [data-mc="content"] > :last-child,
+[data-mc="chat-message"][data-role="assistant"] [data-mc="content"] > :last-child {
+  margin-bottom: 0;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   Chat history — the inbox list
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* The list pane's horizontal padding sits on the scroller's parent, so the
+   scroller cancels it: rows then run edge to edge like an inbox, with
+   no horizontal overflow (the scroller still fits the column exactly) and
+   their own padding keeping the content on the header's 20px line. */
+[data-chat-session-scroller] {
+  margin-inline: -0.5rem;
+}
+
+[data-chat-thread-row] {
+  border-radius: 0;
+  box-shadow: inset 0 -1px 0 var(--border);
+}
+
+/* Rows in the page list carry the header's 20px line; the popover keeps its
+   own compact padding. */
+[data-chat-session-scroller] [data-chat-thread-row],
+[data-chat-session-scroller] > button {
+  padding-inline: 1.25rem;
+}
+
+/* The hover actions shelf fades in over the row; square it off so it reads as
+   part of the row rather than a floating pill. */
+[data-chat-thread-row] > div.absolute {
+  border-radius: 0;
+}
+
+:where(html) [data-chat-thread-row]:not([aria-current="true"]):hover {
+  background-color: var(--surface-hover);
+  /* The row's action strip fades in with --accent; point it at the hover
+     colour so it does not paint a second band over the row's right edge. */
+  --accent: var(--surface-hover);
+}
+
+/* The open chat uses an inbox-style selection, painted in the chat bubble's own
+   blue: the top of the bubble, the browser's text-selection blue over it,
+   the bubble's deep end as the fold, and its mid tone for the reflection. */
+:where(html) [data-chat-thread-row][aria-current="true"] {
+  --aqua-row-fill: #7db6f8;
+  background-color: var(--aqua-row-fill);
+  --aqua-row-band: linear-gradient(
+    180deg,
+    #e4f1fd 0%,
+    #c9e2fb 8%,
+    #a4cdfa 14%,
+    #8cc0fa 18%,
+    #7db6f8 46%,
+    #6aa4ea 52%,
+    #6aa4ea 84%,
+    #b8d8f7 100%
+  );
+  background-image: var(--aqua-row-band);
+  color: #1a2a44;
+  --foreground: #1a2a44;
+  --muted-foreground: #2b4560;
+  --faint-foreground: #3d5876;
+  --border: rgb(26 42 68 / 0.22);
+  --accent: transparent;
+  text-shadow: none;
+  box-shadow: none;
+}
+
+/* Dark mode uses the dark chat bubble's blue: the same gloss, fold and
+   reflection, in the deep end of the palette with light ink. */
+.theme-dark [data-chat-thread-row][aria-current="true"] {
+  --aqua-row-fill: #19538c;
+  background-color: var(--aqua-row-fill);
+  --aqua-row-band: linear-gradient(
+    180deg,
+    #3f7cb8 0%,
+    #2b6394 8%,
+    #1e5488 14%,
+    #1b5590 18%,
+    #19538c 46%,
+    #144a7f 52%,
+    #144a7f 84%,
+    #2a6497 100%
+  );
+  color: #eaf3ff;
+  --foreground: #eaf3ff;
+  --muted-foreground: #c6d9ee;
+  --faint-foreground: #a9c1da;
+  --border: rgb(234 243 255 / 0.28);
+}
+
+/* Only the background fades. Finish within the shelf's leading padding
+   so even the first action and its focus ring sit over an opaque band. */
+[data-chat-thread-row][aria-current="true"] > div.absolute {
+  isolation: isolate;
+  background: transparent;
+  --accent: rgb(255 255 255 / 0.18);
+  --destructive: #680e09;
+}
+
+.theme-dark [data-chat-thread-row][aria-current="true"] > div.absolute {
+  --accent: rgb(0 0 0 / 0.18);
+  --destructive: #ffd0c8;
+}
+
+[data-chat-thread-row][aria-current="true"] > div.absolute::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--aqua-row-fill);
+  background-image: var(--aqua-row-band);
+  mask-image: linear-gradient(to right, transparent, #000 2rem);
+}
+
+[data-chat-thread-row][aria-current="true"] > div.absolute button:focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: -2px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   Comments, inbox and reading
+   ═══════════════════════════════════════════════════════════════════════ */
+
+[data-mc="comment"] {
+  border: 1px solid var(--surface-border);
+  border-radius: 10px;
+  background-color: var(--surface);
+  box-shadow: var(--surface-shadow);
+}
+
+[data-mc="comment"][data-author-type="agent"] {
+  box-shadow:
+    inset 3px 0 0 rgb(242 182 120 / 0.75),
+    var(--surface-shadow);
+}
+
+[data-mc="comment"][data-author-type="member"] {
+  box-shadow:
+    inset 3px 0 0 rgb(108 176 247 / 0.6),
+    var(--surface-shadow);
+}
+
+[data-mc="inbox-item"][data-selected="true"] {
+  background-color: var(--surface-selected);
+  box-shadow: inset 2px 0 0 var(--gel);
+}
+
+[data-mc="unread-dot"] {
+  background-color: var(--gel);
+  box-shadow: 0 0 0 3px rgb(31 111 206 / 0.16);
+}
+
+/* Only tint the empty-state illustration, never buttons inside EmptyContent. */
+[data-mc="empty-state"] [data-slot="empty-icon"] svg {
+  color: var(--faint-foreground);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   Options: no gloss, and the desktop behind the window
+   ═══════════════════════════════════════════════════════════════════════ */
+
+:root:not([data-theme-option-gloss]) [data-slot="button"][data-variant="default"],
+:root:not([data-theme-option-gloss]) [data-slot="button"][data-variant="brand"],
+:root:not([data-theme-option-gloss]) [data-slot="button"][data-variant="destructive"],
+:root:not([data-theme-option-gloss]) [data-slot="button"][data-variant="secondary"],
+:root:not([data-theme-option-gloss]) [data-slot="button"][data-variant="outline"],
+:root:not([data-theme-option-gloss]) button[data-slot="select-trigger"],
+:root:not([data-theme-option-gloss]) [data-slot="checkbox"]:is([data-state="checked"], [data-checked]),
+:root:not([data-theme-option-gloss]) [data-slot="switch"][data-checked],
+:root:not([data-theme-option-gloss]) [data-slot="slider-range"],
+:root:not([data-theme-option-gloss]) [data-slot="progress-indicator"],
+:root:not([data-theme-option-gloss]) [data-slot="tabs-list"][data-variant="default"] [data-slot="tabs-indicator"],
+:root:not([data-theme-option-gloss]) [data-mc="nav-item"][data-active="true"],
+:root:not([data-theme-option-gloss]) [data-mc="app-rail"] a[aria-current="page"],
+:root:not([data-theme-option-gloss]) [data-mc="issue-group-header"],
+:root:not([data-theme-option-gloss]) [data-mc="page-header"],
+:root:not([data-theme-option-gloss]) [data-slot="dropdown-menu-item"][data-highlighted],
+:root:not([data-theme-option-gloss]) [data-slot="dropdown-menu-sub-trigger"]:is([data-highlighted], [data-popup-open], [data-open], [data-state="open"]),
+:root:not([data-theme-option-gloss]) [data-slot="context-menu-item"][data-highlighted],
+:root:not([data-theme-option-gloss]) [data-slot="context-menu-sub-trigger"]:is([data-highlighted], [data-popup-open], [data-open], [data-state="open"]),
+:root:not([data-theme-option-gloss]) [data-slot="dropdown-menu-checkbox-item"][data-highlighted],
+:root:not([data-theme-option-gloss]) [data-slot="dropdown-menu-radio-item"][data-highlighted],
+:root:not([data-theme-option-gloss]) [data-slot="select-item"][data-highlighted],
+:root:not([data-theme-option-gloss]) [data-mc="palette-item"][data-selected="true"],
+:root:not([data-theme-option-gloss]) [data-mc="chat-bubble"],
+:root:not([data-theme-option-gloss]) [data-mc="chat-message"][data-role="assistant"] [data-mc="content"],
+:root:not([data-theme-option-gloss]) [data-chat-thread-row][aria-current="true"] > div.absolute::before,
+:root:not([data-theme-option-gloss]) [data-chat-thread-row][aria-current="true"] {
+  background-image: none;
+}
+
+:root:not([data-theme-option-gloss]) [data-slot="progress-indicator"] {
+  animation: none;
+}
+
+:root:not([data-theme-option-gloss]) [data-mc="nav-item"][data-active="true"] {
+  box-shadow: none;
+}
+
+/* Slider range has no solid background-color in its base rule. */
+:root:not([data-theme-option-gloss]) [data-slot="slider-range"] {
+  background-color: var(--gel);
+}
+
+:root:not([data-theme-option-desktop]) {
+  --backdrop: none;
+}

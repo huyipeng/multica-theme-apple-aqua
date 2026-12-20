@@ -1,0 +1,108 @@
+{
+  "apiVersion": 1,
+  "id": "apple-aqua",
+  "name": "iApple-Aqua",
+  "author": "keepalog",
+  "version": "1.1.14",
+  "description": "The classic Mac OS X interface — gel buttons, pinstripes, brushed metal. Inspired by igorfelipeduca/aqua. The original design language belongs to Apple — this is a tribute, not an affiliation.",
+  "options": [
+    {
+      "id": "aqua",
+      "type": "heading",
+      "label": {
+        "en": "iApple-Aqua",
+        "zh-Hans": "iApple-Aqua 外观"
+      },
+      "description": {
+        "en": "Choose an accent colour and adjust the pinstripes, gloss and desktop background. Design inspiration: https://github.com/igorfelipeduca/aqua",
+        "zh-Hans": "果冻按钮、细条纹和拉丝金属，重现经典 Mac OS X 界面。主题参考 https://github.com/igorfelipeduca/aqua 。原始设计语言归 Apple 所有。本主题仅为致敬，与 Apple 无隶属或合作关系。 选择强调色，调整侧栏条纹、控件高光和桌面背景。"
+      }
+    },
+    {
+      "id": "gel",
+      "type": "select",
+      "label": {
+        "en": "Accent colour",
+        "zh-Hans": "强调色"
+      },
+      "description": {
+        "en": "Applies to buttons, selections and the active space.",
+        "zh-Hans": "用于按钮、选中项和当前空间。"
+      },
+      "default": "blue",
+      "choices": [
+        {
+          "value": "blue",
+          "label": {
+            "en": "Ocean blue",
+            "zh-Hans": "海洋蓝"
+          },
+          "swatch": "#1f6fce"
+        },
+        {
+          "value": "bondi",
+          "label": {
+            "en": "Bondi blue",
+            "zh-Hans": "邦迪蓝"
+          },
+          "swatch": "#0d7480"
+        },
+        {
+          "value": "graphite",
+          "label": {
+            "en": "Graphite",
+            "zh-Hans": "石墨灰"
+          },
+          "swatch": "#575c64"
+        },
+        {
+          "value": "ruby",
+          "label": {
+            "en": "Ruby",
+            "zh-Hans": "宝石红"
+          },
+          "swatch": "#b02a22"
+        }
+      ]
+    },
+    {
+      "id": "pinstripes",
+      "type": "toggle",
+      "label": {
+        "en": "Pinstripes",
+        "zh-Hans": "细条纹"
+      },
+      "description": {
+        "en": "The fine horizontal texture in the sidebar.",
+        "zh-Hans": "侧栏上的细横纹。"
+      },
+      "default": true
+    },
+    {
+      "id": "gloss",
+      "type": "toggle",
+      "label": {
+        "en": "Gel gloss",
+        "zh-Hans": "果冻高光"
+      },
+      "description": {
+        "en": "Highlights on buttons, bubbles and selections. Off keeps the shapes and flattens the shine.",
+        "zh-Hans": "按钮、气泡与选中项上的高光。关闭后保留造型，去掉光泽。"
+      },
+      "default": true
+    },
+    {
+      "id": "desktop",
+      "type": "toggle",
+      "label": {
+        "en": "Blue desktop",
+        "zh-Hans": "蓝色桌面"
+      },
+      "description": {
+        "en": "A blue desktop behind the window, seen through the frame and the page.",
+        "zh-Hans": "窗口后的蓝色桌面，透过外框与页面隐约可见。"
+      },
+      "default": true
+    }
+  ]
+}
