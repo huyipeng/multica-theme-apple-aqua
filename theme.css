@@ -521,6 +521,13 @@
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), inset 0 -1px 0 rgb(0 0 0 / 0.32);
 }
 
+/* Gel gradients switch in one frame. Switch the ink and base with them
+   on both incoming and outgoing links, leaving panel motion intact. */
+[data-slot="v1-sidebar"] [data-mc="nav-item"],
+:is([data-slot="v1-sidebar-rail"], [data-slot="v1-bottom-dock"], [data-slot="v1-section-tabs"]) a {
+  transition-duration: 0s;
+}
+
 /* Rail hover: Option A Aqua gel capsule — 1px top highlight and crisp inner
    edge without washing out the upper icon area; distinct from the full gloss
    gel used for the active space. The Multica 1.0 folded rail and bottom dock
@@ -822,6 +829,18 @@ textarea[data-slot="textarea"]:is(:focus, :focus-visible),
     0 0 0 3px rgb(108 176 247 / 0.55);
 }
 
+/* Keep the error edge inside the Aqua halo when the field has focus. */
+input[data-slot="input"][aria-invalid="true"],
+textarea[data-slot="textarea"][aria-invalid="true"] {
+  border-color: var(--destructive);
+  transition-property: color, background-color;
+}
+
+:is(input[data-slot="input"], textarea[data-slot="textarea"])[aria-invalid="true"]:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 1px;
+}
+
 button[data-slot="select-trigger"]:is(:focus, :focus-visible) {
   border-color: var(--ring);
   box-shadow:
@@ -988,7 +1007,7 @@ button[data-slot="select-trigger"]:is(:focus, :focus-visible) {
   background-color: var(--gel);
   background-image: var(--aqua-sheen), var(--aqua-gel-fill);
   color: #ffffff;
-  --muted-foreground: rgb(255 255 255 / 0.86);
+  --muted-foreground: #ffffff;
   text-shadow: 0 1px 1px rgb(8 38 78 / 0.4);
   box-shadow:
     inset 0 0 0 1px var(--aqua-edge),
@@ -1615,6 +1634,15 @@ button[data-slot="select-trigger"]:is(:focus, :focus-visible) {
     0 1px 2px rgb(0 0 0 / 0.35);
 }
 
+/* The fold control sits directly on the bubble, outside rich content. */
+[data-mc="chat-bubble"] > button {
+  color: var(--aqua-me-text);
+}
+
+[data-mc="chat-bubble"] > button:hover {
+  text-decoration: underline;
+}
+
 /* Draw both tails inside the bottom corners. Match the full-height fill
    so wrapping and gloss changes leave no seam. */
 [data-mc="chat-bubble"]::before,
@@ -1748,7 +1776,6 @@ button[data-slot="select-trigger"]:is(:focus, :focus-visible) {
   --border: rgb(26 42 68 / 0.22);
   --accent: transparent;
   text-shadow: none;
-  box-shadow: none;
 }
 
 /* Dark mode uses the dark chat bubble's blue: the same gloss, fold and
@@ -1829,6 +1856,34 @@ button[data-slot="select-trigger"]:is(:focus, :focus-visible) {
 [data-mc="inbox-item"][data-selected="true"] {
   background-color: var(--surface-selected);
   box-shadow: inset 2px 0 0 var(--gel);
+}
+
+/* Inside the scroller, clear of the selection stripe and divider.
+   Selected chats have their own light/dark foreground on the blue band. */
+[data-mc="inbox-item"]:focus-visible {
+  transition-property: color, background-color;
+  outline: 2px solid var(--ring);
+  outline-offset: -5px;
+}
+
+/* Replace the client's outer ring, which clips at the scroller edges. */
+[data-mc="inbox-item"]:not([data-selected="true"]):focus-visible {
+  box-shadow: none;
+}
+
+/* Paint above the action shelf without intercepting clicks. */
+[data-chat-thread-row]:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  z-index: 1;
+  pointer-events: none;
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+
+[data-chat-thread-row][aria-current="true"]:focus-visible::after {
+  outline-color: var(--foreground);
 }
 
 [data-mc="unread-dot"] {
